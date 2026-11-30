@@ -5,7 +5,7 @@ name: CI
 
 on:
   push:
-    branches: [master, node-fmu]
+    branches: [master]
     tags: ["v*"]
   pull_request:
   pull_request_target:
