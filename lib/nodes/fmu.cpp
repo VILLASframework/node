@@ -116,7 +116,7 @@ int FmuNode::_read(struct Sample *smps[], unsigned cnt) {
   const bool hasInputs = !fmuSignalIn.empty();
   // Lock thread
   pthread_mutex_lock(&mutex);
-  while (hasInputs && (writing_turn || currentTime >= stop_time)) {
+  while (hasInputs && writing_turn && currentTime < stop_time) {
     pthread_cond_wait(&cv, &mutex);
   }
   double targetTime = currentTime + step_size;
